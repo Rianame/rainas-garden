@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dcefe3">
+<meta name="description" content="Raina 的林间履历作品集：小屋、树木、花丛与果实对应个人简介、学习经历、实习经历和作品网站。">
+<title>Raina · 林间履历 Portfolio</title>
+<style>
+  :root{
+    --deep:#3f6348;
+    --ink:#2d3d32;
+    --soft:#58725f;
+    --gold:#c9a96a;
+    --paper:rgba(255,255,255,.92);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"FangSong","STFangsong","仿宋",serif;color:var(--ink);background:#dcefe3;}
+  button{font-family:inherit}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:40}
+
+  .scene{position:relative;min-height:100vh;overflow:hidden;background:url("assets/bg-scene.jpg") center/cover no-repeat;}
+  @media(min-width:721px){.scene{min-height:1880px}}
+  .title{position:absolute;top:38px;left:50%;transform:translateX(-50%);text-align:center;z-index:6;width:min(680px,86%);}
+  .title h1{margin:0;color:#fff;font-weight:600;letter-spacing:.14em;font-size:clamp(30px,4.5vw,46px);text-shadow:0 3px 18px rgba(39,70,49,.5)}
+  .title p{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;line-height:1.8;text-shadow:0 2px 10px rgba(39,70,49,.4)}
+
+  .girl-wrap{position:absolute;left:50%;top:61%;width:210px;z-index:6;pointer-events:none}
+  .girl{width:100%;display:block;filter:drop-shadow(0 10px 10px rgba(39,70,49,.22))}
+  .girl-wrap .shadow{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:112px;height:16px;background:rgba(39,70,49,.22);border-radius:50%;filter:blur(6px)}
+
+  .node{position:absolute;z-index:4;cursor:pointer;border:0;background:transparent;padding:0;outline:none;border-radius:22%;touch-action:manipulation}
+  .hit{display:block;width:100%;height:100%;border-radius:inherit;transition:background .25s ease,box-shadow .25s ease}
+  .node:hover .hit,.node:focus-visible .hit{background:radial-gradient(circle,rgba(255,239,186,.30),transparent 68%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+
+  .tip{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%) translateY(8px);width:244px;max-width:82vw;background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:0 18px 38px rgba(39,70,49,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:10}
+  .tip h3{margin:0 0 5px;color:var(--deep);font-size:17px}
+  .tip .meta{font-size:13px;color:var(--soft);margin-bottom:8px}
+  .tip p{margin:0;font-size:13px;line-height:1.7;color:#465b4d}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:#e7f2e9;color:var(--deep)}
+  .node.flip .tip{left:auto;right:0;transform:translateX(0) translateY(8px)}
+  .node.flip:hover .tip,.node.flip:focus-visible .tip{transform:translateY(0)}
+  .node:hover .tip,.node:focus-visible .tip{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .house{left:6%;top:38%;width:36%;height:28%}
+  .tree-one{right:5%;top:18%;width:29%;height:30%}
+  .tree-two{left:4%;top:12%;width:30%;height:30%}
+  .flower-one{left:8%;top:64%;width:24%;height:18%}
+  .flower-two{right:8%;top:62%;width:24%;height:18%}
+  .flower-three{left:6%;top:80%;width:24%;height:14%}
+
+  .fruit-zone{position:absolute;left:0;right:0;top:78%;height:18%;z-index:4}
+  .fruit{position:absolute;width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 28%,#f8e29a,#d9a94f 72%);box-shadow:0 10px 20px rgba(90,70,30,.28);font-family:inherit;z-index:5;touch-action:manipulation}
+  .fruit .leaf{position:absolute;top:-7px;left:24px;width:16px;height:9px;background:#7fb77d;border-radius:100% 0;transform:rotate(-22deg)}
+  .fruit:hover,.fruit:focus-visible{transform:scale(1.12)}
+
+  .modal-mask{position:fixed;inset:0;background:rgba(39,70,49,.32);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+  .modal-mask.open{display:flex}
+  .modal{background:rgba(255,255,255,.94);border-radius:26px;max-width:520px;width:100%;padding:28px;box-shadow:0 30px 70px rgba(39,70,49,.3);position:relative}
+  .modal-close{position:absolute;right:18px;top:16px;border:0;background:#f0f5f0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--deep)}
+  .modal h2{margin:0 0 8px;color:var(--deep)}
+  .modal .meta{margin-bottom:14px;color:var(--soft)}
+  .modal-desc{line-height:1.9;color:#465b4d}
+  .modal-links{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .modal-links a{padding:9px 14px;border-radius:12px;background:#e7f2e9;text-decoration:none;color:var(--deep)}
+  .footer{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.86);font-size:13px;z-index:6;text-shadow:0 2px 10px rgba(39,70,49,.4);white-space:nowrap}
+
+  @media(max-width:720px){
+    .scene{min-height:2300px}
+    .girl-wrap{width:132px}
+    .tip{width:190px}
+    .fruit{width:38px;height:38px}
+    .title p{font-size:13px}
+    .footer{white-space:normal;text-align:center;width:80%}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main class="scene" id="scene">
+  <header class="title">
+    <h1>Raina’s Garden</h1>
+    <p>小屋藏着自我介绍，树木结着学习经历，花丛盛放实习经历，枝头果实连接文字作品与独立网站。把光标移到景物上，才会看见介绍。</p>
+  </header>
+
+  <div class="girl-wrap" id="girl"><img class="girl" src="assets/girl-back2.png" alt="完全背对镜头、沿小路向前走的女孩"><span class="shadow" aria-hidden="true"></span></div>
+
+  <button class="node house" data-node="about" tabindex="0" aria-label="小屋：自我简介">
+    <span class="hit"></span>
+    <span class="tip"><h3>小屋 · 自我简介</h3><div class="meta">当代文学研二 · PR 方向实习生</div><div class="tags"><span class="tag">品牌传播</span><span class="tag">媒体合作</span><span class="tag">内容写作</span></div></span>
+  </button>
+
+  <button class="node tree-one flip" data-node="edu1" tabindex="0" aria-label="树木：硕士学习经历">
+    <span class="hit"></span>
+    <span class="tip"><h3>硕士 · 当代文学</h3><div class="meta">院校与起止时间待补充</div><div class="tags"><span class="tag">文学研究</span><span class="tag">文本分析</span></div></span>
+  </button>
+
+  <button class="node tree-two" data-node="edu2" tabindex="0" aria-label="树木：本科学习经历">
+    <span class="hit"></span>
+    <span class="tip"><h3>本科 · 专业待补充</h3><div class="meta">院校、专业与起止时间待补充</div><div class="tags"><span class="tag">基础课程</span><span class="tag">校园经历</span></div></span>
+  </button>
+
+  <button class="node flower-one" data-node="intern1" tabindex="0" aria-label="花丛：昆仑万维 PR 实习">
+    <span class="hit"></span>
+    <span class="tip"><h3>昆仑万维 · PR 实习生</h3><div class="meta">2026.08 – 至今｜市场公关部</div><div class="tags"><span class="tag">媒体合同</span><span class="tag">付款台账</span><span class="tag">KOL 复盘</span><span class="tag">外媒参访</span></div></span>
+  </button>
+
+  <button class="node flower-two flip" data-node="intern2" tabindex="0" aria-label="花丛：第二段实习经历">
+    <span class="hit"></span>
+    <span class="tip"><h3>第二段实习 · 待补充</h3><div class="meta">公司、岗位、时间与职责待补充</div><div class="tags"><span class="tag">实习经历</span></div></span>
+  </button>
+
+  <button class="node flower-three" data-node="intern3" tabindex="0" aria-label="花丛：第三段实习经历">
+    <span class="hit"></span>
+    <span class="tip"><h3>第三段实习 · 待补充</h3><div class="meta">公司、岗位、时间与职责待补充</div><div class="tags"><span class="tag">实习经历</span></div></span>
+  </button>
+
+  <section class="fruit-zone" id="fruitZone" aria-label="作品与网站果实">
+    <div id="fruits"></div>
+  </section>
+
+  <footer class="footer">作品集内容将陆续替换为真实作品与项目链接</footer>
+</main>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <h2 id="modalTitle"></h2>
+    <div class="meta" id="modalMeta"></div>
+    <div class="tags" id="modalTags"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-links" id="modalLinks"></div>
+  </div>
+</div>
+
+<script>
+const NODES = {
+  about:{title:"小屋 · 自我简介",meta:"当代文学研二 · PR 方向实习生",tags:["品牌传播","媒体合作","内容写作"],desc:"这里放置一句话职业定位、擅长方向、性格与工作风格。对外联系方式（邮箱、社交账号）也可以放在小屋节点内。正式版本会把个人照片或插画作为小屋旁的装饰。",links:[]},
+  edu1:{title:"硕士 · 当代文学",meta:"院校与起止时间待补充",tags:["文学研究","文本分析"],desc:"可补充研究方向、代表性课程、论文或读书项目、获奖与学术成果。这段经历适合突出文本解读、写作训练和资料整理能力。",links:[]},
+  edu2:{title:"本科 · 专业待补充",meta:"院校、专业与起止时间待补充",tags:["基础课程","校园经历"],desc:"可补充本科专业、核心课程、社团或项目经历，以及与当前 PR / 内容方向相关的早期积累。",links:[]},
+  intern1:{title:"昆仑万维 · PR 实习生",meta:"2026.08 – 至今｜市场公关部",tags:["媒体合同","付款台账","KOL 复盘","外媒参访"],desc:"协助推进媒体合作合同、付款审批与对外沟通；维护合同与付款台账，跟进法务、财务节点及外部合作方；参与媒体/KOL 传播复盘与外籍媒体团参访筹备。后续可在卡片中补充可公开的数据、稿件链接和活动成果。",links:[]},
+  intern2:{title:"第二段实习 · 待补充",meta:"公司、岗位、时间与职责待补充",tags:["实习经历"],desc:"补齐公司名称、岗位、起止时间、核心职责、代表项目和可公开成果；建议按「动作 + 数据 + 结果」组织条目。",links:[]},
+  intern3:{title:"第三段实习 · 待补充",meta:"公司、岗位、时间与职责待补充",tags:["实习经历"],desc:"补齐公司名称、岗位、起止时间、核心职责、代表项目和可公开成果；与作品集网站、文字作品能互相印证的项目优先展示。",links:[]}
+};
+
+const WORKS = [
+  {cat:"article",title:"可灵 AI 宣发合作",desc:"产品传播配合与稿件/合作跟进，具体链接与数据待补充。",link:"#"},
+  {cat:"writing",title:"亚太媒体参访资料包",desc:"外媒记者使用的产品介绍、问答口径与活动资料整理。",link:"#"},
+  {cat:"article",title:"校招 / 活动 PR 公众号",desc:"公众号推文选题、文案与活动传播记录，后续补链接。",link:"#"},
+  {cat:"writing",title:"产品文档",desc:"产品定位、核心能力、体验路径与对外资料整理。",link:"#"},
+  {cat:"writing",title:"竞品调研",desc:"同类产品或模型在功能、定价、出海链路层面的公开资料对比。",link:"#"},
+  {cat:"web",title:"Lumina Tarot 塔罗网站",desc:"输入问题、选择牌阵、抽牌翻牌与 AI 解读的纯静态网页应用。",link:"https://rianame.github.io/lumina-tarot/"},
+  {cat:"web",title:"Personal Booking 预约系统",desc:"日程预约、时段选择、账户与状态管理的产品型网站；部署地址待确认。",link:"https://rianame.github.io/personal-booking/"}
+];
+
+const girl = document.getElementById("girl");
+const progress = document.getElementById("progress");
+const mask = document.getElementById("modalMask");
+const titleEl = document.getElementById("modalTitle");
+const metaEl = document.getElementById("modalMeta");
+const tagsEl = document.getElementById("modalTags");
+const descEl = document.getElementById("modalDesc");
+const linksEl = document.getElementById("modalLinks");
+const fruitWrap = document.getElementById("fruits");
+
+WORKS.forEach((w,i)=>{
+  const btn = document.createElement("button");
+  btn.className = "fruit";
+  btn.style.left = `${10 + i * 12.6}%`;
+  btn.style.top = i % 2 ? "38%" : "8%";
+  btn.setAttribute("aria-label",w.title);
+  btn.innerHTML = `<span class="leaf" aria-hidden="true"></span><span class="tip"><h3>${w.title}</h3><p>${w.desc}</p></span>`;
+  btn.addEventListener("click",()=>{
+    if(w.link && w.link !== "#") window.open(w.link,"_blank","noopener");
+  });
+  fruitWrap.appendChild(btn);
+});
+
+function openModal(id){
+  const data = NODES[id]; if(!data) return;
+  titleEl.textContent = data.title; metaEl.textContent = data.meta;
+  tagsEl.innerHTML = data.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+  descEl.textContent = data.desc;
+  linksEl.innerHTML = data.links.map(l=>`<a href="${l.href}" target="_blank" rel="noopener">${l.text}</a>`).join("");
+  mask.classList.add("open");
+}
+function closeModal(){ mask.classList.remove("open"); }
+
+document.querySelectorAll(".node").forEach(node=>{
+  node.addEventListener("click",()=>openModal(node.dataset.node));
+});
+document.getElementById("modalClose").addEventListener("click",closeModal);
+mask.addEventListener("click",e=>{ if(e.target === mask) closeModal(); });
+document.addEventListener("keydown",e=>{ if(e.key === "Escape") closeModal(); });
+
+function onScroll(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? window.scrollY / max : 0;
+  progress.style.width = `${p*100}%`;
+  girl.style.top = `${59 + p*22}%`;
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+</script>
+</body>
+</html>
