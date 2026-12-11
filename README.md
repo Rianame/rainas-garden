@@ -13,9 +13,8 @@
 ```
 portfolio-site/
 ├── index.html          # 页面结构、样式与交互脚本
-├── assets/
-│   ├── bg-scene.jpg     # 森林场景背景原画
-│   └── girl-back2.png  # 前景路中央的女孩背影立绘
+├── bg-scene.jpg        # 森林场景背景原画
+├── girl-back2.png       # 前景路中央的女孩背影立绘
 └── README.md
 ```
 
